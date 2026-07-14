@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maria Maria — Presente em cada dose</title>
+<meta name="description" content="Maria Maria é a IA que liga ou manda WhatsApp para lembrar o remédio, confirma cada dose por voz e avisa a família se algo não sair como planejado.">
+<meta property="og:title" content="Maria Maria — Presente em cada dose">
+<meta property="og:description" content="A IA que fala. Lembra o remédio, confirma a dose e avisa quem cuida.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --roxo:#582C81;
+  --roxo-escuro:#41205f;
+  --roxo-medio:#815CA3;
+  --azul:#6BBBE9;
+  --azul-claro:#A0CEE8;
+  --azul-forte:#42A5DD;
+  --cinza:#333333;
+  --cinza-60:#33333399;
+  --lilas-10:#582C811A;
+  --fundo:#FBFAFD;
+  --fundo-lilas:#F4F0F9;
+  --branco:#FFFFFF;
+  --radius:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  color:var(--cinza);
+  background:var(--fundo);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.wordmark{font-family:'Quicksand',sans-serif}
+img{max-width:100%}
+a{color:inherit}
+.container{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* ---------- Header ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(251,250,253,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--lilas-10);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.balloon{
+  width:38px;height:38px;border-radius:12px 12px 12px 3px;
+  border:2.5px solid var(--roxo);background:var(--branco);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Quicksand';font-weight:700;font-size:20px;color:var(--azul-forte);
+  box-shadow:3px 3px 0 var(--azul-claro);
+}
+.wordmark{font-weight:700;font-size:22px;color:var(--roxo);letter-spacing:.5px;line-height:1}
+.wordmark .ia{color:var(--azul-forte)}
+.wordmark small{display:block;font-family:'Inter';font-weight:500;font-size:9px;letter-spacing:2.5px;text-transform:lowercase;color:var(--roxo-medio);margin-top:2px}
+.nav-links{display:flex;gap:28px;align-items:center;font-size:15px;font-weight:500}
+.nav-links a{text-decoration:none;color:var(--cinza);transition:color .2s}
+.nav-links a:hover{color:var(--roxo)}
+.btn{
+  display:inline-block;padding:13px 26px;border-radius:999px;
+  font-weight:600;font-size:15px;text-decoration:none;
+  transition:transform .15s,box-shadow .15s;cursor:pointer;border:none;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.btn-roxo{background:var(--roxo);color:#fff;box-shadow:0 6px 18px #582c8140}
+.btn-roxo:hover{background:var(--roxo-escuro)}
+.btn-claro{background:var(--branco);color:var(--roxo);border:2px solid var(--roxo)}
+.menu-btn{display:none;background:none;border:none;font-size:26px;color:var(--roxo);cursor:pointer}
+
+/* ---------- Hero ---------- */
+.hero{padding:88px 0 72px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.eyebrow{
+  display:inline-block;font-size:13px;font-weight:600;letter-spacing:2px;
+  text-transform:uppercase;color:var(--azul-forte);margin-bottom:18px;
+}
+h1{font-size:clamp(34px,4.6vw,54px);font-weight:700;line-height:1.14;color:var(--roxo);letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--azul-forte)}
+.hero p.lead{font-size:19px;color:var(--cinza-60);margin:22px 0 34px;max-width:520px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-note{margin-top:18px;font-size:14px;color:var(--cinza-60)}
+
+/* Chat demo — o elemento assinatura */
+.phone{
+  background:var(--branco);border-radius:32px;
+  box-shadow:0 24px 60px #582c8126,0 2px 8px #582c8114;
+  padding:26px 22px;max-width:420px;margin-left:auto;
+  border:1px solid var(--lilas-10);
+}
+.phone-top{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--lilas-10);margin-bottom:18px}
+.phone-top .balloon{width:42px;height:42px}
+.phone-top .who{font-weight:600;font-size:15px}
+.phone-top .who span{display:block;font-size:12px;color:#2eaa5e;font-weight:500}
+.chat{display:flex;flex-direction:column;gap:12px;min-height:320px}
+.msg{
+  max-width:82%;padding:12px 16px;border-radius:18px;font-size:14.5px;line-height:1.5;
+  opacity:0;transform:translateY(12px);animation:pop .5s ease forwards;
+}
+.msg.mm{background:var(--fundo-lilas);color:var(--cinza);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.pt{background:var(--roxo);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.msg.alert{
+  background:#fff;border:1.5px solid var(--azul);border-radius:14px;align-self:stretch;max-width:100%;
+  font-size:13.5px;display:flex;gap:10px;align-items:flex-start;
+}
+.msg.alert .dot{width:10px;height:10px;border-radius:50%;background:var(--azul-forte);margin-top:5px;flex-shrink:0}
+.msg:nth-child(1){animation-delay:.4s}
+.msg:nth-child(2){animation-delay:1.5s}
+.msg:nth-child(3){animation-delay:2.7s}
+.msg:nth-child(4){animation-delay:4s}
+@keyframes pop{to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){
+  .msg{animation:none;opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- Stanza (estilo Alice) ---------- */
+.stanza{padding:110px 0;text-align:center;background:var(--branco)}
+.stanza h2{
+  font-size:clamp(30px,4vw,46px);font-weight:700;line-height:1.3;color:var(--roxo);
+}
+.stanza h2 span{display:block}
+.stanza h2 .soft{color:var(--azul-forte)}
+
+/* ---------- Como funciona ---------- */
+.section{padding:96px 0}
+.section-alt{background:var(--fundo-lilas)}
+.section h2{font-size:clamp(28px,3.4vw,40px);font-weight:700;color:var(--roxo);line-height:1.2;margin-bottom:14px}
+.section .sub{font-size:17px;color:var(--cinza-60);max-width:640px;margin-bottom:56px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.step{
+  background:var(--branco);border-radius:var(--radius);padding:30px 26px;
+  border:1px solid var(--lilas-10);box-shadow:0 4px 16px #582c810d;
+}
+.step .icon{
+  width:52px;height:52px;border-radius:16px 16px 16px 4px;
+  background:var(--fundo-lilas);display:flex;align-items:center;justify-content:center;
+  font-size:24px;margin-bottom:18px;
+}
+.step h3{font-size:18px;font-weight:700;color:var(--roxo);margin-bottom:8px}
+.step p{font-size:14.5px;color:var(--cinza-60)}
+
+/* ---------- Cuidador ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.quote-card{
+  background:var(--roxo);color:#fff;border-radius:var(--radius);padding:40px 36px;
+  box-shadow:0 20px 50px #582c8133;
+}
+.quote-card p.q{font-family:'Quicksand';font-size:24px;font-weight:600;line-height:1.4;margin-bottom:20px}
+.quote-card p.a{font-size:15px;color:#ffffffcc}
+.check-list{list-style:none;margin-top:28px}
+.check-list li{display:flex;gap:12px;margin-bottom:16px;font-size:16px}
+.check-list li::before{content:"✓";color:var(--azul-forte);font-weight:700;flex-shrink:0}
+
+/* ---------- Comparação ---------- */
+.compare{overflow-x:auto}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--branco);border-radius:var(--radius);overflow:hidden;border:1px solid var(--lilas-10);min-width:600px}
+th,td{padding:18px 22px;text-align:left;font-size:15px;border-bottom:1px solid var(--lilas-10)}
+tr:last-child td{border-bottom:none}
+thead th{background:var(--fundo-lilas);font-family:'Quicksand';font-weight:700;color:var(--roxo);font-size:16px}
+td.mm-col{background:#582c8108;font-weight:600;color:var(--roxo)}
+td .no{color:#c05252}
+td .yes{color:#2eaa5e}
+
+/* ---------- Planos ---------- */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:840px;margin:0 auto}
+.plan{
+  background:var(--branco);border-radius:var(--radius);padding:38px 34px;
+  border:1.5px solid var(--lilas-10);position:relative;
+}
+.plan.featured{border:2.5px solid var(--roxo);box-shadow:0 20px 50px #582c8126}
+.plan .tag{
+  position:absolute;top:-14px;left:34px;background:var(--azul-forte);color:#fff;
+  font-size:12px;font-weight:700;letter-spacing:1px;padding:5px 14px;border-radius:999px;text-transform:uppercase;
+}
+.plan h3{font-size:22px;font-weight:700;color:var(--roxo)}
+.price{font-family:'Quicksand';font-size:42px;font-weight:700;color:var(--cinza);margin:14px 0 2px}
+.price small{font-size:16px;font-weight:500;color:var(--cinza-60)}
+.plan .yearly{font-size:14px;color:var(--azul-forte);font-weight:600;margin-bottom:22px}
+.plan ul{list-style:none;margin:22px 0 30px}
+.plan li{display:flex;gap:10px;margin-bottom:12px;font-size:15px}
+.plan li::before{content:"✓";color:var(--roxo-medio);font-weight:700}
+.plan .btn{width:100%;text-align:center}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:760px;margin:0 auto}
+details{
+  background:var(--branco);border:1px solid var(--lilas-10);border-radius:16px;
+  padding:20px 24px;margin-bottom:14px;
+}
+summary{
+  font-family:'Quicksand';font-weight:700;font-size:17px;color:var(--roxo);
+  cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;color:var(--azul-forte);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:14px;font-size:15px;color:var(--cinza-60)}
+
+/* ---------- CTA final ---------- */
+.cta-final{
+  background:linear-gradient(135deg,var(--roxo) 0%,var(--roxo-medio) 100%);
+  border-radius:32px;padding:72px 48px;text-align:center;color:#fff;
+}
+.cta-final h2{font-size:clamp(28px,3.6vw,42px);font-weight:700;line-height:1.25;margin-bottom:16px}
+.cta-final p{font-size:17px;color:#ffffffd9;max-width:560px;margin:0 auto 34px}
+.cta-final .btn-branco{background:#fff;color:var(--roxo)}
+
+/* ---------- Footer ---------- */
+footer{padding:64px 0 40px;background:var(--branco);border-top:1px solid var(--lilas-10)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.foot-grid h4{font-family:'Quicksand';font-weight:700;font-size:15px;color:var(--roxo);margin-bottom:16px}
+.foot-grid a{display:block;font-size:14.5px;color:var(--cinza-60);text-decoration:none;margin-bottom:10px}
+.foot-grid a:hover{color:var(--roxo)}
+.foot-tagline{font-size:15px;color:var(--cinza-60);margin-top:14px;max-width:300px}
+.foot-bottom{border-top:1px solid var(--lilas-10);padding-top:28px;font-size:13.5px;color:var(--cinza-60);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:900px){
+  .hero-grid,.split{grid-template-columns:1fr;gap:44px}
+  .phone{margin:0 auto}
+  .steps{grid-template-columns:1fr 1fr}
+  .plans{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .nav-links{
+    display:none;position:absolute;top:72px;left:0;right:0;
+    background:var(--branco);flex-direction:column;padding:24px;gap:18px;
+    border-bottom:1px solid var(--lilas-10);box-shadow:0 16px 32px #582c8114;
+  }
+  .nav-links.open{display:flex}
+  .menu-btn{display:block}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .hero{padding:56px 0 48px}
+  .section{padding:72px 0}
+  .cta-final{padding:52px 24px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#" aria-label="Maria Maria — início">
+      <div class="balloon">m</div>
+      <div class="wordmark">mar<span class="ia">ia</span> maria<small>presente em cada dose</small></div>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#cuidadores">Para quem cuida</a>
+      <a href="#planos">Planos</a>
+      <a href="#faq">Dúvidas</a>
+      <a class="btn btn-roxo" href="#planos">Começar grátis</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Maria Maria é uma IA que fala</span>
+      <h1>A dose foi tomada?<br>A Maria Maria <em>liga, pergunta e avisa você.</em></h1>
+      <p class="lead">Uma inteligência artificial que conversa por ligação ou WhatsApp com quem você ama, confirma cada dose de remédio por voz e avisa a família quando algo não sai como planejado.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-roxo" href="#planos">Experimentar 30 dias grátis</a>
+        <a class="btn btn-claro" href="#como-funciona">Ver como funciona</a>
+      </div>
+      <p class="hero-note">Em português do Brasil · Sem precisar aprender aplicativo · Cancele quando quiser</p>
+    </div>
+
+    <div class="phone" aria-label="Exemplo de conversa com a Maria Maria">
+      <div class="phone-top">
+        <div class="balloon">m</div>
+        <div class="who">Maria Maria <span>● ligando às 08:00</span></div>
+      </div>
+      <div class="chat">
+        <div class="msg mm">Bom dia, dona Helena! Já são 8 horas. A senhora tomou os remédios da manhã?</div>
+        <div class="msg pt">Tomei todos, menos a Metformina.</div>
+        <div class="msg mm">Entendi, vou anotar. Quer que eu lembre a senhora da Metformina daqui a 15 minutos?</div>
+        <div class="msg alert"><span class="dot"></span><span><strong>Ana (filha) foi avisada:</strong> Losartana e Vitamina D confirmadas ✓ · Metformina pendente, lembrete reagendado.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STANZA -->
+<section class="stanza">
+  <div class="container">
+    <h2>
+      <span>Sem app complicado.</span>
+      <span>Sem dose esquecida no escuro.</span>
+      <span class="soft">Presente em cada dose.</span>
+    </h2>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="section" id="como-funciona">
+  <div class="container">
+    <h2>Como a Maria Maria cuida</h2>
+    <p class="sub">Você configura uma vez. A partir daí, a Maria Maria assume os horários — e a família só é acionada quando precisa ser.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="icon">💊</div>
+        <h3>1. Cadastre os remédios</h3>
+        <p>Nomes, doses e horários — até 4 horários por dia. Você ou um familiar configura em minutos.</p>
+      </div>
+      <div class="step">
+        <div class="icon">📞</div>
+        <h3>2. Ela liga na hora certa</h3>
+        <p>No horário combinado, a Maria Maria liga ou manda mensagem no WhatsApp — os canais que os brasileiros já usam.</p>
+      </div>
+      <div class="step">
+        <div class="icon">💬</div>
+        <h3>3. Confirma por voz</h3>
+        <p>Uma conversa calma, em português, com paciência de verdade. Basta responder falando: "tomei" ou "ainda não".</p>
+      </div>
+      <div class="step">
+        <div class="icon">🔔</div>
+        <h3>4. Avisa quem cuida</h3>
+        <p>Dose perdida ou sintoma preocupante? O cuidador recebe o alerta na hora. Tudo certo? Fica registrado no histórico.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM CUIDA -->
+<section class="section section-alt" id="cuidadores">
+  <div class="container split">
+    <div>
+      <span class="eyebrow">Para filhos, netos e cuidadores</span>
+      <h2>"Será que a mamãe tomou o remédio hoje?"</h2>
+      <p class="sub" style="margin-bottom:0">Quem cuida de longe conhece essa pergunta — e a culpa de não conseguir ligar todo dia, em todo horário. A Maria Maria fecha esse ciclo por você.</p>
+      <ul class="check-list">
+        <li>Alerta imediato quando uma dose é perdida ou recusada</li>
+        <li>Histórico completo: o que foi tomado, quando e o que ficou pendente</li>
+        <li>Aviso ao cuidador se a pessoa relatar sintoma preocupante</li>
+        <li>Funciona mesmo se a pessoa não sabe mexer em aplicativo — basta atender uma ligação</li>
+      </ul>
+    </div>
+    <div class="quote-card">
+      <p class="q">Apps de lembrete ajudam quem já lembra sozinho. A Maria Maria cuida de quem esquece — e conta a verdade para a família.</p>
+      <p class="a">É essa a diferença entre uma notificação ignorada e uma dose confirmada.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARAÇÃO -->
+<section class="section">
+  <div class="container">
+    <h2>Por que não basta um app de lembrete grátis?</h2>
+    <p class="sub">Notificação no celular só funciona para quem vê, entende e responde. Para todos os outros casos, existe a Maria Maria.</p>
+    <div class="compare">
+      <table>
+        <thead>
+          <tr><th>&nbsp;</th><th>Apps de lembrete comuns</th><th>Maria Maria</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Lembrete</strong></td><td>Notificação passiva na tela</td><td class="mm-col">Ligação ou WhatsApp que chegam até a pessoa</td></tr>
+          <tr><td><strong>Confirmação</strong></td><td>A pessoa precisa abrir o app e tocar</td><td class="mm-col">Resposta falada, em conversa natural</td></tr>
+          <tr><td><strong>Se for ignorado</strong></td><td><span class="no">Nada acontece</span></td><td class="mm-col"><span class="yes">O cuidador é avisado</span></td></tr>
+          <tr><td><strong>Para idosos sem prática com celular</strong></td><td><span class="no">Exige fluência no app</span></td><td class="mm-col"><span class="yes">Basta atender uma chamada</span></td></tr>
+          <tr><td><strong>Papel da família</strong></td><td>Fica no escuro</td><td class="mm-col">Alertas, confirmação manual e histórico</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section class="section section-alt" id="planos">
+  <div class="container">
+    <h2 style="text-align:center">Planos simples. Sem pegadinha.</h2>
+    <p class="sub" style="text-align:center;margin-left:auto;margin-right:auto">Comece grátis. Quando quiser que a Maria Maria ligue de verdade, experimente o plano Pago por 30 dias, sem compromisso.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Gratuito</h3>
+        <p class="price">R$ 0<small>/mês</small></p>
+        <p class="yearly">Para organizar os horários</p>
+        <ul>
+          <li>Notificações no aplicativo</li>
+          <li>Confirmação manual de cada dose</li>
+          <li>Cadastro de remédios e horários</li>
+          <li>Histórico de doses</li>
+        </ul>
+        <a class="btn btn-claro" href="#">Criar conta grátis</a>
+      </div>
+      <div class="plan featured">
+        <span class="tag">30 dias grátis</span>
+        <h3>Pago</h3>
+        <p class="price">R$ 29,90<small>/mês</small></p>
+        <p class="yearly">ou R$ 299/ano — cerca de 2 meses grátis</p>
+        <ul>
+          <li>Tudo do plano Gratuito</li>
+          <li>Chamadas de voz com a Maria Maria</li>
+          <li>Mensagens pelo WhatsApp</li>
+          <li>Alertas para o cuidador em caso de dose perdida</li>
+          <li>Alerta de sintomas preocupantes</li>
+        </ul>
+        <a class="btn btn-roxo" href="#">Começar teste de 30 dias</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="container">
+    <h2 style="text-align:center;margin-bottom:48px">Dúvidas frequentes</h2>
+    <div class="faq">
+      <details>
+        <summary>A pessoa que toma o remédio precisa saber usar aplicativo?</summary>
+        <p>Não. No plano Pago, basta atender uma ligação ou responder uma mensagem de WhatsApp — canais que a maioria dos brasileiros já usa todos os dias. Quem configura os remédios e recebe os alertas pode ser um filho, neto ou cuidador.</p>
+      </details>
+      <details>
+        <summary>A Maria Maria fala português?</summary>
+        <p>Sim. A Maria Maria conversa em português do Brasil, com calma, clareza e paciência — foi criada pensando em quem tem mais idade.</p>
+      </details>
+      <details>
+        <summary>Como a família fica sabendo se a dose foi perdida?</summary>
+        <p>Você cadastra um cuidador de confiança. Se a dose não for confirmada ou se a pessoa relatar um sintoma preocupante durante a conversa, o cuidador recebe um alerta na hora. Tudo também fica registrado no histórico.</p>
+      </details>
+      <details>
+        <summary>Quantos horários de remédio posso cadastrar?</summary>
+        <p>Até 4 horários de interação por dia, com até 10 remédios em cada horário — o suficiente para a grande maioria das rotinas de medicação.</p>
+      </details>
+      <details>
+        <summary>Posso cancelar quando quiser?</summary>
+        <p>Sim. A assinatura é mensal ou anual, sem fidelidade. Se cancelar, sua conta volta para o plano Gratuito e você não perde o histórico.</p>
+      </details>
+      <details>
+        <summary>Meus dados de saúde ficam protegidos?</summary>
+        <p>Sim. O áudio das conversas não é armazenado — guardamos apenas os registros de dose e as transcrições necessárias, com controles rígidos de acesso e retenção, em conformidade com a LGPD.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="section">
+  <div class="container">
+    <div class="cta-final">
+      <h2>Durma tranquilo sabendo que cada dose foi confirmada.</h2>
+      <p>Configure em minutos, experimente por 30 dias e sinta a diferença entre esperar que dê certo e saber que deu.</p>
+      <a class="btn btn-branco" href="#planos">Começar agora</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#" aria-label="Maria Maria">
+          <div class="balloon">m</div>
+          <div class="wordmark">mar<span class="ia">ia</span> maria<small>presente em cada dose</small></div>
+        </a>
+        <p class="foot-tagline">A IA que fala: lembra o remédio, confirma a dose por voz e avisa quem cuida.</p>
+      </div>
+      <div>
+        <h4>Produto</h4>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#cuidadores">Para quem cuida</a>
+        <a href="#planos">Planos e preços</a>
+        <a href="#faq">Dúvidas frequentes</a>
+      </div>
+      <div>
+        <h4>Institucional</h4>
+        <a href="#">Termos de uso</a>
+        <a href="#">Política de privacidade</a>
+        <a href="#">Fale conosco</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Maria Maria. Todos os direitos reservados.</span>
+      <span>A Maria Maria não substitui orientação médica. Em emergências, ligue 192 (SAMU).</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const btn=document.getElementById('menuBtn');
+const links=document.getElementById('navLinks');
+btn.addEventListener('click',()=>{
+  const open=links.classList.toggle('open');
+  btn.setAttribute('aria-expanded',open);
+});
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  links.classList.remove('open');
+  btn.setAttribute('aria-expanded','false');
+}));
+</script>
+
+</body>
+</html>
